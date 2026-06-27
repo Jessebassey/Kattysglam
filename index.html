@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KATTY BEAUTY HOME</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background:#fff5f8;
+      color:#333;
+    }
+
+    header{
+      background:linear-gradient(to right, #ff5ea8, #ff9ecb);
+      color:white;
+      padding:60px 20px;
+      text-align:center;
+    }
+
+    header h1{
+      font-size:3rem;
+      margin-bottom:10px;
+    }
+
+    header p{
+      font-size:1.1rem;
+      margin-bottom:20px;
+    }
+
+    .buttons{
+      display:flex;
+      justify-content:center;
+      gap:15px;
+      flex-wrap:wrap;
+    }
+
+    .buttons a{
+      text-decoration:none;
+      padding:12px 24px;
+      border-radius:30px;
+      color:white;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .call-btn{
+      background:#ff2e63;
+    }
+
+    .whatsapp-btn{
+      background:#25D366;
+    }
+
+    .buttons a:hover{
+      opacity:0.85;
+    }
+
+    section{
+      padding:50px 20px;
+      text-align:center;
+    }
+
+    /* Simple navigation */
+    nav{
+      position:sticky;
+      top:0;
+      z-index:10;
+      background:rgba(255, 94, 168, 0.92);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      padding:12px 16px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .nav-links{
+      width:100%;
+      max-width:1000px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .nav-links a{
+      color:#fff;
+      text-decoration:none;
+      font-weight:bold;
+      padding:8px 12px;
+      border-radius:999px;
+      transition:0.2s ease;
+      font-size:0.98rem;
+    }
+
+    .nav-links a:hover{
+      background:rgba(255,255,255,0.15);
+    }
+
+    .container{
+      max-width:900px;
+      margin:0 auto;
+    }
+
+    .card{
+      background:#fff;
+      max-width:700px;
+      margin:20px auto 0;
+      padding:22px 18px;
+      border-radius:14px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.08);
+      text-align:left;
+    }
+
+    .grid-2{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+    }
+
+    label{
+      display:block;
+      margin-bottom:6px;
+      font-weight:bold;
+      color:#444;
+    }
+
+    input, select, textarea{
+      width:100%;
+      padding:12px;
+      border:1px solid #ffd1e3;
+      border-radius:10px;
+      outline:none;
+      background:#fff;
+      color:#333;
+    }
+
+    textarea{ min-height:110px; resize:vertical; }
+
+    .form-actions{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:14px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      text-decoration:none;
+      padding:12px 16px;
+      border-radius:999px;
+      color:#fff;
+      font-weight:bold;
+      transition:0.2s;
+      border:none;
+      cursor:pointer;
+      font-size:1rem;
+    }
+
+    .btn-pink{ background:#ff2e63; }
+    .btn-green{ background:#25D366; }
+    .btn:hover{ opacity:0.9; }
+
+    .social-list{
+      display:flex;
+      justify-content:center;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top:18px;
+    }
+    
+    .visit-us{
+      margin-top: 50px;
+    }
+
+
+
+    .social-pill{
+      background:#fff;
+      border:1px solid #ffd1e3;
+      padding:12px 16px;
+      border-radius:999px;
+      text-decoration:none;
+      color:#444;
+      font-weight:bold;
+      transition:0.2s;
+    }
+
+    .social-pill:hover{ transform:translateY(-1px); }
+
+    @media(max-width:700px){
+      .grid-2{ grid-template-columns:1fr; }
+      .nav-links{ justify-content:center; }
+    }
+
+
+    .about{
+      max-width:800px;
+      margin:auto;
+      line-height:1.8;
+    }
+
+    .gallery-container{
+    max-width:800px;
+    margin:30px auto;
+    position:relative;
+    overflow:hidden;
+    border-radius:15px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+.slides{
+    display:flex;
+    transition:transform 0.5s ease-in-out;
+}
+
+.slides img{
+    width:100%;
+    min-width:100%;
+    height:450px;
+    object-fit:cover;
+    display:block;
+}
+
+    footer{
+      background:#222;
+      color:white;
+      text-align:center;
+      padding:20px;
+      margin-top:40px;
+    }
+
+
+
+    #contact h2, #social h2{
+      margin-bottom:14px;
+    }
+
+
+    @media(max-width:600px){
+      header h1{
+        font-size:2rem;
+      }
+
+      .slides img{
+        height:250px;
+      }
+    }
+    .logo-name{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:15px;
+      margin-bottom:20px;
+      flex-wrap:wrap;
+    }
+
+    .logo-name img{
+      width:80px;
+      height:80px;
+      border-radius:50%;
+      object-fit:cover;
+      background:white;
+      padding:5px;
+    }
+
+    .logo-name h1{
+      margin-bottom:5px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 5rem;
+    }
+  /*
+  change the logo img to a picture of katty's glam hint: "./images/jesse.jpg"
+  change logo text to Katty's Beauty Home 
+  change the call now phone number
+  change the whatsapp phone number
+  add pictures to the gallery slide
+  cange the font family of the .logo-name h1 selector to "Dancing Script", cursive;
+  */
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet">
+</head>
+
+<body id="top">
+
+  <nav>
+
+    <div class="nav-links">
+      <img src="./images/Logo.jpg" alt="Logo" style="width:50px;height:50px;border-radius:50%;object-fit:cover;" />
+      <a href="#top">Home</a>
+      <a href="#about">About</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Book/Contact</a>
+      <a href="#social">Social</a>
+
+    </div>
+  </nav>
+
+  <header>
+
+  <div class="logo-name">
+    <div>
+      <h1 class="logo-text">KATTY BEAUTY HOME</h1>
+      <p>Professional Make-Up Artist for Weddings, Parties & Events</p>
+    </div>
+  </div>
+
+  <div class="buttons">
+    <!-- Replace with your phone number -->
+    <a href="tel:+2347039075471" class="call-btn">Call Now</a>
+
+    <!-- Replace with your WhatsApp number -->
+    <a href="https://wa.me/2347039075471" class="whatsapp-btn" target="_blank">
+      WhatsApp Us
+    </a>
+  </div>
+
+</header>
+
+  <section id="about">
+    <h2>About Us</h2>
+    <div class="about">
+      <p>
+
+        We provide elegant and professional make-up services that make you
+        look beautiful and confident for every occasion. We do things like hair dressing,
+        photoshoots,make-up, selling of wigs, nails. Books us today for weddings,
+        child-dedicaton, Birthday and other events . 
+      </p>
+      <p>
+        We also do training for makeup and fixing of nails.
+      </p>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <h2>Our Gallery</h2>
+
+    <div class="gallery-container">
+
+      <div class="slides">
+        <img src="./images/makeup-1.jpg" alt="Makeup-1">
+        <img src="./images/makeup-2.jpg" alt="Makeup-2">
+        <img src="./images/makeup-3.jpg" alt="Makeup-3">
+        <img src="./images/makeup-4.jpg" alt="Makeup-4">
+        <img src="./images/makeup-5.jpg" alt="Makeup-5">
+        <img src="./images/makeup-6.jpg" alt="Makeup-6">
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking / Contact -->
+  <section id="contact" style="text-align:center;">
+    <h2>Book an Appointment</h2>
+    <div class="card">
+      <div class="grid-2">
+        <div>
+          <p style="margin-bottom:12px; color:#555; line-height:1.6;">
+            Tell us what you need and we’ll get back to you as soon as possible.
+            You can also call or WhatsApp us directly.
+          </p>
+          <div class="form-actions" style="margin-top:0;">
+            <a href="tel:+2347039075471" class="btn btn-pink">Call Now</a>
+            <a href="https://wa.me/2347039075471" class="btn btn-green" target="_blank">WhatsApp</a>
+          </div>
+        </div>
+        <div>
+          <form onsubmit="event.preventDefault(); alert('Thanks! Your request has been saved locally.');">
+            <label for="name">Full Name</label>
+            <input id="name" type="text" placeholder="e.g., Annabel Bassey" required>
+
+            <label for="contactInfo" style="margin-top:10px;">Phone / Email</label>
+            <input id="contactInfo" type="text" placeholder="e.g., +234..." required>
+
+            <label for="when" style="margin-top:10px;">Preferred Date</label>
+            <input id="when" type="date" required>
+
+            <label for="message" style="margin-top:10px;">Message</label>
+            <textarea id="message" placeholder="Bridal, birthday, event makeup..." required></textarea>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-pink">Submit Request</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social Media -->
+  <section id="social">
+    <h2>Follow Us</h2>
+    <p style="max-width:800px; margin:0 auto 10px; color:#555; line-height:1.6;">See more looks, offers, and behind-the-scenes updates.</p>
+    <div class="social-list">
+      <a class="social-pill" href="#" target="_blank" rel="noopener">📸 Instagram</a>
+      <a class="social-pill" href="#" target="_blank" rel="noopener">👍 Facebook</a>
+      <!--
+      <a class="social-pill" href="#" target="_blank" rel="noopener">🎥 TikTok</a>
+      <a class="social-pill" href="#" target="_blank" rel="noopener">▶️ YouTube</a>
+      -->
+    </div>
+    <div class="visit-us">
+     <h2>Visit us</h2>
+     <p>Nº 168 Okporo road , Rumudara , Port Harcourt</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 KATTY BEAUTY HOME. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+
+    const slides = document.querySelector('.slides');
+    const images = document.querySelectorAll('.slides img');
+
+    let index = 0;
+
+    function showSlide() {
+      index++;
+
+      if(index >= images.length){
+        index = 0;
+      }
+
+      slides.style.transform = `translateX(-${index * 100}%)`;
+    }
+
+    setInterval(showSlide, 3000);
+  </script>
+
+</body>
+</html>
